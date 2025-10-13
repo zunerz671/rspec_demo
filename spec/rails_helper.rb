@@ -69,7 +69,7 @@ RSpec.configure do |config|
   config.filter_rails_from_backtrace!
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
-end
 
-config.include FactoryBot::Syntax::Methods
-# Now you can write create(:order) instead of FactoryBot.create(:order)
+  config.include FactoryBot::Syntax::Methods
+  # Now you can write create(:order) instead of FactoryBot.create(:order)
+end
