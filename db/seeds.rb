@@ -7,3 +7,10 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+puts "Creating Orders..."
+Order.create!(item_name: "Sample Order 1", cancelled: false)
+Order.create!(item_name: "Sample Order 2", cancelled: true)
+Order.create!(item_name: "Sample Order 3", cancelled: false)
+Order.create!(item_name: "Sample Order 4", cancelled: true)
+puts "Seeded #{Order.count} orders."
