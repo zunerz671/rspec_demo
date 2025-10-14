@@ -25,12 +25,12 @@ RSpec.describe "Orders", type: :request do
 
   describe "POST /orders - create" do
     it "creates a new order with valid data" do
-      order_params = { item_name: "Laptop", cancelled: false }
+      order_params = { item_name: "Tablet", cancelled: false }
       post "/orders", params: order_params
 
       expect(response).to have_http_status(:created)
       data = JSON.parse(response.body)
-      expect(data["item_name"]).to eq("Laptop")
+      expect(data["item_name"]).to eq("Tablet")
     end
 
     it "returns an error with invalid data" do

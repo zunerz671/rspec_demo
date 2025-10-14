@@ -22,4 +22,22 @@ RSpec.describe "Products", type: :request do
       expect(data["name"]).to eq("Product")
     end
   end
+
+  describe "POST /products - create" do
+    it "creates a new product with valid data" do
+      product_params = { name: "Table", price: 15, available: false }
+      post "/products", params: product_params
+
+      expect(response).to have_http_status(:created)
+      data = JSON.parse(response.body)
+      expect(data["name"]).to eq("Table")
+      expect(data["price"]).to eq(15)
+    end
+
+    it "returns an error with invalid data" do
+      post "/products", params: { name: "" }
+      post "/products", params: { price: "fifteen" }
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+  end
 end
