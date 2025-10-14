@@ -10,4 +10,7 @@ Rails.application.routes.draw do
 
   get "/orders" => "orders#index"
   get "/orders/:id" => "orders#show"
+
+  get "/products" => "products#index"
+  get "/products/:id" => "products#show"
 end
